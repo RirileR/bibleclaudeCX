@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Bible Claude — Équipe CX Abby</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e13;
+    --surface: #16161f;
+    --surface2: #1e1e2a;
+    --border: #2a2a3a;
+    --accent: #7c6fff;
+    --accent2: #ff6b6b;
+    --accent3: #4ecdc4;
+    --accent4: #ffd93d;
+    --accent5: #ff9f43;
+    --text: #e8e8f0;
+    --text-muted: #8888aa;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.7; }
+
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(14,14,19,0.95); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; padding: 0 32px; height: 56px; overflow-x: auto; gap: 0;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 15px; color: var(--accent); white-space: nowrap; margin-right: 28px; letter-spacing: -0.02em; flex-shrink: 0; }
+  nav a { color: var(--text-muted); text-decoration: none; font-size: 13px; font-weight: 500; padding: 0 12px; height: 56px; display: flex; align-items: center; white-space: nowrap; border-bottom: 2px solid transparent; transition: all 0.2s; flex-shrink: 0; }
+  nav a:hover { color: var(--text); border-bottom-color: var(--accent); }
+
+  .hero { padding: 72px 48px 56px; max-width: 980px; margin: 0 auto; }
+  .hero-tag { display: inline-block; background: rgba(124,111,255,0.15); color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; border: 1px solid rgba(124,111,255,0.3); margin-bottom: 24px; }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(34px, 5vw, 54px); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 18px; }
+  .hero h1 span { color: var(--accent); }
+  .hero p { font-size: 18px; color: var(--text-muted); max-width: 560px; font-weight: 300; }
+
+  .toc { max-width: 980px; margin: 0 auto; padding: 0 48px 56px; }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+  .toc-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 13px 18px; display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); font-size: 13px; font-weight: 500; transition: all 0.2s; cursor: pointer; }
+  .toc-item:hover { border-color: var(--accent); background: var(--surface2); transform: translateY(-2px); }
+  .toc-num { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; color: var(--text-muted); min-width: 20px; }
+
+  section { max-width: 980px; margin: 0 auto; padding: 0 48px 72px; }
+  .section-header { display: flex; align-items: center; gap: 16px; margin-bottom: 36px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .section-icon { width: 46px; height: 46px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .section-header h2 { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+  .section-header .section-sub { font-size: 14px; color: var(--text-muted); margin-top: 2px; }
+
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; transition: border-color 0.2s, transform 0.2s; }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card-emoji { font-size: 26px; margin-bottom: 12px; display: block; }
+  .card h3 { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 7px; }
+  .card p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+  .card.accent-purple { border-color: rgba(124,111,255,0.35); }
+  .card.accent-red { border-color: rgba(255,107,107,0.35); }
+  .card.accent-teal { border-color: rgba(78,205,196,0.35); }
+  .card.accent-yellow { border-color: rgba(255,217,61,0.35); }
+  .card.accent-orange { border-color: rgba(255,159,67,0.35); }
+
+  .feature-block { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; margin-bottom: 14px; }
+  .feature-header { display: flex; align-items: center; gap: 14px; padding: 18px 22px; cursor: pointer; user-select: none; }
+  .feature-block.open .feature-header { border-bottom: 1px solid var(--border); }
+  .feature-header:hover { background: var(--surface2); }
+  .feature-badge { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; flex-shrink: 0; }
+  .badge-purple { background: rgba(124,111,255,0.2); color: #a89eff; }
+  .badge-teal { background: rgba(78,205,196,0.2); color: #6ee5de; }
+  .badge-yellow { background: rgba(255,217,61,0.2); color: #ffd93d; }
+  .badge-red { background: rgba(255,107,107,0.2); color: #ff8f8f; }
+  .badge-orange { background: rgba(255,159,67,0.2); color: #ffb874; }
+  .feature-header h3 { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; flex: 1; }
+  .feature-emoji { font-size: 20px; flex-shrink: 0; }
+  .toggle-arrow { color: var(--text-muted); transition: transform 0.3s; font-size: 12px; margin-left: auto; flex-shrink: 0; }
+  .feature-block.open .toggle-arrow { transform: rotate(180deg); }
+  .feature-body { display: none; padding: 22px; }
+  .feature-block.open .feature-body { display: block; }
+  .feature-body > p { color: var(--text-muted); font-size: 15px; margin-bottom: 14px; }
+
+  .analogy { background: rgba(124,111,255,0.08); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; padding: 14px 18px; margin: 14px 0; font-size: 14px; font-style: italic; color: #b8b0ff; }
+  .analogy strong { font-style: normal; color: var(--accent); }
+  .analogy-orange { background: rgba(255,159,67,0.08); border-left-color: var(--accent5); color: #ffc98a; }
+  .analogy-orange strong { color: var(--accent5); }
+  .analogy-teal { background: rgba(78,205,196,0.08); border-left-color: var(--accent3); color: #8ee8e2; }
+  .analogy-teal strong { color: var(--accent3); }
+
+  .usecase-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .usecase { background: var(--surface2); border-radius: 12px; padding: 14px 18px; font-size: 14px; display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--border); }
+  .usecase-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .usecase-text { color: var(--text); }
+  .usecase-text strong { color: var(--accent3); display: block; margin-bottom: 2px; font-size: 13px; }
+
+  .prompt-box { background: #09090f; border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; font-family: 'Courier New', monospace; font-size: 13px; color: #c8c8e8; margin: 12px 0; line-height: 1.7; }
+  .prompt-box::before { content: '💬 Exemple de prompt'; display: block; font-family: 'DM Sans', sans-serif; font-size: 11px; color: var(--text-muted); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .prompt-highlight { color: #a89eff; }
+
+  .file-box { background: #07070c; border: 1px solid rgba(78,205,196,0.3); border-radius: 12px; padding: 18px 20px; font-family: 'Courier New', monospace; font-size: 13px; color: #9de8e0; margin: 14px 0; line-height: 1.8; }
+  .file-box::before { content: '📄 Exemple — fichier de contexte (.md)'; display: block; font-family: 'DM Sans', sans-serif; font-size: 11px; color: var(--accent3); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.8; }
+  .file-title { color: #6ee5de; font-weight: bold; }
+  .file-comment { color: #556677; }
+  .file-bullet { color: #8ee8e2; }
+
+  .tip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 14px; }
+  .tip { background: var(--surface2); border-radius: 12px; padding: 14px 16px; font-size: 13px; color: var(--text-muted); border-left: 3px solid; }
+  .tip strong { display: block; color: var(--text); margin-bottom: 4px; font-size: 14px; }
+  .tip.do { border-color: var(--accent3); }
+  .tip.do::before { content: '✓ À FAIRE'; font-size: 10px; color: var(--accent3); font-weight: 700; letter-spacing: 0.08em; display: block; margin-bottom: 6px; }
+  .tip.dont { border-color: var(--accent2); }
+  .tip.dont::before { content: '✗ À ÉVITER'; font-size: 10px; color: var(--accent2); font-weight: 700; letter-spacing: 0.08em; display: block; margin-bottom: 6px; }
+  .tip.pro { border-color: var(--accent5); }
+  .tip.pro::before { content: '⚡ PRO TIP'; font-size: 10px; color: var(--accent5); font-weight: 700; letter-spacing: 0.08em; display: block; margin-bottom: 6px; }
+
+  .steps { display: flex; flex-direction: column; }
+  .step { display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+  .step:last-child { border-bottom: none; }
+  .step-num { width: 30px; height: 30px; border-radius: 50%; background: rgba(124,111,255,0.2); border: 1px solid var(--accent); color: var(--accent); font-family: 'Syne', sans-serif; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+  .step-content h4 { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .step-content p { font-size: 14px; color: var(--text-muted); }
+
+  .cheatsheet { background: var(--surface); border-radius: 18px; padding: 28px; border: 1px solid var(--border); }
+  .cheatsheet h3 { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; margin-bottom: 18px; }
+  .cheat-row { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 14px; align-items: start; }
+  .cheat-row:last-child { border-bottom: none; }
+  .cheat-label { color: var(--accent); font-weight: 600; }
+  .cheat-desc { color: var(--text-muted); }
+
+  .tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+  .tab-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 7px 16px; font-size: 13px; font-weight: 500; color: var(--text-muted); cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+  .tab-btn:hover, .tab-btn.active { background: var(--accent); border-color: var(--accent); color: white; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* MCP GRID */
+  .mcp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 20px 0; }
+  .mcp-pill { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; font-size: 13px; display: flex; align-items: center; gap: 10px; transition: all 0.2s; }
+  .mcp-pill:hover { border-color: var(--accent3); }
+  .mcp-pill .mcp-icon { font-size: 20px; }
+  .mcp-pill .mcp-name { font-weight: 600; color: var(--text); }
+  .mcp-pill .mcp-desc { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+
+  /* NIVEAU CARDS */
+  .niveau-stack { display: flex; flex-direction: column; gap: 0; }
+  .niveau-card { border-radius: 0; border: 1px solid var(--border); border-bottom: none; padding: 0; overflow: hidden; transition: all 0.2s; position: relative; }
+  .niveau-card:first-child { border-radius: 18px 18px 0 0; }
+  .niveau-card:last-child { border-radius: 0 0 18px 18px; border-bottom: 1px solid var(--border); }
+  .niveau-card:only-child { border-radius: 18px; border-bottom: 1px solid var(--border); }
+
+  .niveau-header { display: flex; align-items: flex-start; gap: 20px; padding: 24px 28px; cursor: pointer; user-select: none; }
+  .niveau-card.open .niveau-header { border-bottom: 1px solid var(--border); }
+  .niveau-header:hover { background: var(--surface2); }
+
+  .niveau-badge { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 22px; flex-shrink: 0; }
+  .n0 { background: rgba(136,136,170,0.15); color: #8888aa; border: 1px solid rgba(136,136,170,0.3); }
+  .n1 { background: rgba(78,205,196,0.15); color: var(--accent3); border: 1px solid rgba(78,205,196,0.3); }
+  .n2 { background: rgba(124,111,255,0.15); color: var(--accent); border: 1px solid rgba(124,111,255,0.3); }
+  .n3 { background: rgba(255,217,61,0.15); color: var(--accent4); border: 1px solid rgba(255,217,61,0.3); }
+  .n4 { background: rgba(255,159,67,0.15); color: var(--accent5); border: 1px solid rgba(255,159,67,0.3); }
+  .n5 { background: rgba(255,107,107,0.15); color: var(--accent2); border: 1px solid rgba(255,107,107,0.3); }
+
+  .niveau-header-content { flex: 1; }
+  .niveau-header-content h3 { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .niveau-header-content p { font-size: 14px; color: var(--text-muted); }
+  .niveau-header-content .niveau-outils { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .outil-tag { font-size: 11px; padding: 2px 9px; border-radius: 20px; background: var(--surface2); border: 1px solid var(--border); color: var(--text-muted); }
+
+  .niveau-body { display: none; padding: 24px 28px; background: var(--surface); }
+  .niveau-card.open .niveau-body { display: block; }
+
+  /* REAL EXAMPLE TAG */
+  .real-tag { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,217,61,0.12); border: 1px solid rgba(255,217,61,0.3); color: var(--accent4); font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 14px; }
+
+  .flow-steps { display: flex; flex-direction: column; gap: 0; margin: 16px 0; }
+  .flow-step { display: flex; align-items: flex-start; gap: 14px; padding: 10px 0; position: relative; }
+  .flow-step:not(:last-child)::after { content: ''; position: absolute; left: 15px; top: 36px; width: 1px; height: calc(100% - 10px); background: var(--border); }
+  .flow-dot { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; z-index: 1; }
+  .flow-dot-grey { background: var(--surface2); border: 1px solid var(--border); }
+  .flow-dot-color { background: rgba(124,111,255,0.2); border: 1px solid var(--accent); }
+  .flow-dot-orange { background: rgba(255,159,67,0.2); border: 1px solid var(--accent5); }
+  .flow-dot-teal { background: rgba(78,205,196,0.2); border: 1px solid var(--accent3); }
+  .flow-content { padding-top: 4px; }
+  .flow-content strong { font-size: 14px; color: var(--text); display: block; }
+  .flow-content span { font-size: 13px; color: var(--text-muted); }
+
+  .highlight-box { background: rgba(255,217,61,0.07); border: 1px solid rgba(255,217,61,0.25); border-radius: 12px; padding: 16px 20px; font-size: 14px; color: #ede0a0; margin: 14px 0; }
+  .highlight-box strong { color: var(--accent4); }
+
+  .clara-card { background: linear-gradient(135deg, rgba(124,111,255,0.1), rgba(78,205,196,0.1)); border: 1px solid rgba(124,111,255,0.3); border-radius: 18px; padding: 28px; margin-bottom: 24px; }
+  .clara-card h3 { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+  .clara-card p { font-size: 15px; color: var(--text-muted); margin-bottom: 16px; }
+  .clara-mcp-list { display: flex; gap: 8px; flex-wrap: wrap; }
+  .clara-mcp { background: rgba(124,111,255,0.15); border: 1px solid rgba(124,111,255,0.3); color: #a89eff; font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 20px; }
+
+  hr { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+  footer { text-align: center; padding: 48px; color: var(--text-muted); font-size: 13px; border-top: 1px solid var(--border); max-width: 980px; margin: 0 auto; }
+  footer strong { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    .hero, section, .toc { padding-left: 20px; padding-right: 20px; }
+    nav { padding: 0 16px; }
+    .cheat-row { grid-template-columns: 1fr; }
+    .niveau-header { padding: 18px 20px; gap: 14px; }
+    .niveau-body { padding: 18px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">🧠 Bible Claude</div>
+  <a href="#cest-quoi">C'est quoi ?</a>
+  <a href="#reflexes">Réflexes</a>
+  <a href="#features">Features</a>
+  <a href="#contexte">Fichiers contexte</a>
+  <a href="#projets">Projets</a>
+  <a href="#mcp">MCP</a>
+  <a href="#memoires">Mémoires</a>
+  <a href="#prompts">Prompter</a>
+  <a href="#niveaux">Niveaux 0→5</a>
+  <a href="#usecases">Cas d'usage</a>
+  <a href="#cheatsheet">Cheatsheet</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Guide interne · Équipe CX Abby · v3.0 · Juin 2026</div>
+  <h1>La <span>Bible Claude</span><br>de l'équipe CX</h1>
+  <p>De la conversation basique à la création de tes propres outils automatisés — tout ce qu'il faut savoir pour utiliser Claude comme une vraie pro.</p>
+</div>
+
+<div class="toc">
+  <div class="toc-grid">
+    <a class="toc-item" href="#cest-quoi"><span class="toc-num">01</span> C'est quoi Claude ?</a>
+    <a class="toc-item" href="#reflexes"><span class="toc-num">02</span> Les réflexes clés</a>
+    <a class="toc-item" href="#features"><span class="toc-num">03</span> Les features</a>
+    <a class="toc-item" href="#contexte"><span class="toc-num">04</span> Fichiers de contexte</a>
+    <a class="toc-item" href="#projets"><span class="toc-num">05</span> Les Projets</a>
+    <a class="toc-item" href="#mcp"><span class="toc-num">06</span> Les MCP — connecteurs</a>
+    <a class="toc-item" href="#memoires"><span class="toc-num">07</span> Mémoires & .md</a>
+    <a class="toc-item" href="#prompts"><span class="toc-num">08</span> Bien prompter</a>
+    <a class="toc-item" href="#niveaux"><span class="toc-num">09</span> Niveaux 0 → 5</a>
+    <a class="toc-item" href="#usecases"><span class="toc-num">10</span> Cas d'usage CX</a>
+    <a class="toc-item" href="#cheatsheet"><span class="toc-num">11</span> Cheatsheet</a>
+  </div>
+</div>
+
+<!-- 01 C'EST QUOI -->
+<section id="cest-quoi">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(124,111,255,0.15)">🤖</div>
+    <div>
+      <h2>C'est quoi Claude, concrètement ?</h2>
+      <div class="section-sub">Pour comprendre avant d'utiliser</div>
+    </div>
+  </div>
+
+  <div class="analogy">
+    <strong>L'analogie ultime :</strong> Claude, c'est comme avoir un stagiaire ultra-brillant, disponible 24h/24, qui a lu des millions de documents et sait rédiger, analyser, résumer, coder, traduire… mais qui <em>perd la mémoire entre chaque conversation</em> — sauf si tu lui construis un vrai système de mémoire. C'est exactement ce qu'on va faire ensemble.
+  </div>
+
+  <div class="card-grid">
+    <div class="card accent-purple">
+      <span class="card-emoji">💬</span>
+      <h3>Une IA conversationnelle</h3>
+      <p>Tu lui parles comme à un humain, en français, sans jargon. Plus ta demande est précise, meilleure sera la réponse.</p>
+    </div>
+    <div class="card accent-teal">
+      <span class="card-emoji">⚡</span>
+      <h3>Pas un moteur de recherche</h3>
+      <p>Claude raisonne et s'adapte à partir de ce que tu lui donnes. Il ne cherche pas sur Google — donne-lui du contexte !</p>
+    </div>
+    <div class="card accent-yellow">
+      <span class="card-emoji">🧠</span>
+      <h3>Amnésique par défaut</h3>
+      <p>Chaque nouvelle conversation repart à zéro. Sauf dans un Projet configuré avec des fichiers de contexte — là, il a de la mémoire.</p>
+    </div>
+    <div class="card accent-red">
+      <span class="card-emoji">🎯</span>
+      <h3>Aussi bon que ta demande</h3>
+      <p>Claude ne lit pas dans tes pensées. Un prompt vague = réponse vague. Un prompt précis = réponse directement utilisable.</p>
+    </div>
+  </div>
+
+  <div class="cheatsheet">
+    <h3>🌍 L'écosystème Claude — ce qu'on a à disposition</h3>
+    <div class="cheat-row"><div class="cheat-label">claude.ai</div><div class="cheat-desc">L'interface web et mobile. Conversations, Projets, upload de fichiers, connecteurs MCP.</div></div>
+    <div class="cheat-row"><div class="cheat-label">Claude Code</div><div class="cheat-desc">Outil en ligne de commande pour tâches techniques avancées. Rindra l'utilise — elle peut vous guider.</div></div>
+    <div class="cheat-row"><div class="cheat-label">Cowork ⭐</div><div class="cheat-desc">Application desktop qui permet à Claude d'agir sur ton ordinateur : lire des fichiers locaux, organiser, automatiser des tâches répétitives sans passer par un outil tiers.</div></div>
+    <div class="cheat-row"><div class="cheat-label">MCP Connecteurs</div><div class="cheat-desc">Des "ponts" qui connectent Claude à tes outils existants : Notion, Slack, Google Drive, Calendar, Intercom… Claude peut alors lire et agir directement dans ces outils. On y revient en détail.</div></div>
+  </div>
+</section>
+
+<!-- 02 RÉFLEXES -->
+<section id="reflexes">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(255,159,67,0.15)">⚡</div>
+    <div>
+      <h2>Les réflexes clés à avoir</h2>
+      <div class="section-sub">Ce qui change tout dans la façon d'utiliser Claude au quotidien</div>
+    </div>
+  </div>
+
+  <div class="analogy analogy-orange">
+    <strong>Le principe :</strong> Claude n'est pas un oracle. C'est un collaborateur. Ça se manage, ça se challenge, ça s'affine. Plus tu interagis avec lui de manière précise, meilleur il devient pour toi.
+  </div>
+
+  <div class="feature-block open" onclick="toggleBlock(this)">
+    <div class="feature-header">
+      <span class="feature-emoji">🤔</span>
+      <h3>Quand tu ne comprends pas — demande-lui d'expliquer</h3>
+      <span class="feature-badge badge-purple">Réflexe 1</span>
+      <span class="toggle-arrow">▼</span>
+    </div>
+    <div class="feature-body">
+      <p>Si Claude te sort quelque chose de vague ou trop technique — dis-le lui franchement. Il n'y a pas de question bête.</p>
+      <div class="prompt-box">"Je ne comprends pas ce que tu veux dire par [X]. Réexplique-moi comme si je n'avais jamais travaillé avec cet outil."</div>
+      <div class="prompt-box">"Ta réponse est trop abstraite. Donne-moi un exemple concret avec un client Abby micro-entrepreneur."</div>
+    </div>
+  </div>
+
+  <div class="feature-block" onclick="toggleBlock(this)">
+    <div class="feature-header">
+      <span class="feature-emoji">🚧</span>
+      <h3>Quand il dit qu'il ne peut pas — demande pourquoi</h3>
+      <span class="feature-badge badge-orange">Réflexe 2</span>
+      <span class="toggle-arrow">▼</span>
+    </div>
+    <div class="feature-body">
+      <p>Claude dit parfois "je ne peux pas faire ça". Dans 80% des cas, c'est juste du contexte manquant — pas une vraie limite.</p>
+      <div class="prompt-box">"Pourquoi tu ne peux pas faire ça ? De quelles informations tu aurais besoin pour y arriver ?"</div>
+      <div class="prompt-box">"OK, tu n'as pas accès à X. Qu'est-ce que tu peux faire avec ce que tu as déjà ?"</div>
+    </div>
+  </div>
+
+  <div class="feature-block" onclick="toggleBlock(this)">
+    <div class="feature-header">
+      <span class="feature-emoji">🥊</span>
+      <h3>Challenge-le tout le temps</h3>
+      <span class="feature-badge badge-teal">Réflexe 3</span>
+      <span class="toggle-arrow">▼</span>
+    </div>
+    <div class="feature-body">
+      <p>Claude cherche à te donner satisfaction — il peut parfois aller dans ton sens trop facilement. Pousse-le à être honnête.</p>
+      <div class="prompt-box">"Tu es d'accord avec moi, mais est-ce qu'il y a des risques ou des angles morts que je ne vois pas ?"</div>
+      <div class="prompt-box">"Joue l'avocat du diable. Quels sont les 3 arguments contre ce que je viens de proposer ?"</div>
+      <div class="tip-grid" style="margin-top:12px">
+        <div class="tip pro"><strong>Il ne vexe pas, il n'est pas vexé</strong>Tu peux lui dire "tu te trompes" ou "c'est faux". Il va analyser, reconsidérer, et s'améliorer. Pas d'ego à manager.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="feature-block" onclick="toggleBlock(this)">
+    <div class="feature-header">
+      <span class="feature-emoji">♻️</span>
+      <h3>Mets à jour tes contextes avec ce que vous vous racontez</h3>
+      <span class="feature-badge badge-yellow">Réflexe 4</span>
+      <span class="toggle-arrow">▼</span>
+    </div>
+    <div class="feature-body">
+      <p>Chaque conversation utile est une source d'amélioration pour tes fichiers de contexte. Si Claude génère quelque chose de parfait — une macro, une procédure, un prompt — capture-le et intègre-le.</p>
+      <div class="prompt-box">"On vient de définir cette procédure ensemble. Mets à jour mon fichier procedures_cx.md pour l'inclure sous la section [Escalade]."</div>
+      <div class="prompt-box">"Cette macro est parfaite. Génère la version finale formatée pour l'ajouter à macros_abby.md."</div>
+    </div>
+  </div>
+
+  <div class="feature-block" onclick="toggleBlock(this)">
+    <div class="feature-header">
+      <span class="feature-emoji">📁</span>
+      <h3>Choisis le bon dossier (Projet)</h3>
+      <span class="feature-badge badge-purple">Réflexe 5</span>
+      <span class="toggle-arrow">▼</span>
+    </div>
+    <div class="feature-body">
+      <p>Avant de démarrer, demande-toi : est-ce que ce sujet appartient à un Projet existant ? Si oui, ouvre la conversation depuis ce Projet — Claude aura tout le contexte automatiquement.</p>
+      <div class="cheatsheet" style="margin-top:14px">
+        <h3>Quel projet pour quoi ?</h3>
+        <div class="cheat-row"><div class="cheat-label">Répondre à un client</div><div class="cheat-desc">→ Projet "Support Abby" (macros, tone of voice, contexte produit)</div></div>
+        <div class="cheat-row"><div class="cheat-label">Analyser des données</div><div class="cheat-desc">→ Projet "Analyse & KPIs" (formats de reporting, historique)</div></div>
+        <div class="cheat-row"><div class="cheat-label">Préparer un COMEX</div><div class="cheat-desc">→ Projet "Stratégie CX" (objectifs, contexte business)</div></div>
+        <div class="cheat-row"><div class="cheat-label">Former un nouvel agent</div><div class="cheat-desc">→ Projet "Onboarding CX" (procédures, FAQ, cas pratiques)</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 FEATURES -->
+<section id="features">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(78,205,196,0.15)">🔧</div>
+    <div>
+      <h2>Les features, une par une</h2>
+      <div class="section-sub">Clique pour déplier chaque fonctionnalité</div>
+    </div>
+  </div>
+
+  <div class="feature-block open" onclick="toggleBlock(this)">
+    <div class="feature-header"><span class="feature-emoji">💬</span><h3>Les conversations</h3><span class="feature-badge badge-purple">Base</span><span class="toggle-arrow">▼</span></div>
+    <div class="feature-body">
+      <p>Une conversation = une session. Claude se souvient de tout <em>dans</em> la conversation, mais si tu en ouvres une nouvelle hors Projet, il repart à zéro.</p>
+      <div class="analogy"><strong>Analogie :</strong> Le bloc-notes de ta journée. Utile pour une tâche ponctuelle. Pas adapté pour un dossier long terme.</div>
+      <div class="usecase-list">
+        <div class="usecase"><span class="usecase-icon">✍️</span><div class="usecase-text"><strong>Rédaction rapide</strong>Reformuler un message Intercom, rédiger une réponse empathique, créer une macro à la volée.</div></div>
+        <div class="usecase"><span class="usecase-icon">🔍</span><div class="usecase-text"><strong>Analyse ponctuelle</strong>Coller une conversation client entière et demander : "Quel est le vrai problème ici ?"</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="feature-block" onclick="toggleBlock(this)">
+    <div class="feature-header"><span class="feature-emoji">📎</span><h3>L'upload de fichiers</h3><span class="feature-badge badge-purple">Base</span><span class="toggle-arrow">▼</span></div>
+    <div class="feature-body">
+      <p>Glisse-dépose des fichiers dans n'importe quelle conversation. Claude les lit et travaille dessus. Formats : PDF, Word, Excel, images, CSV, texte.</p>
+      <div class="usecase-list">
+        <div class="usecase"><span class="usecase-icon">📋</span><div class="usecase-text"><strong>Analyser un export</strong>CSV des conversations → "Quels sont les 5 sujets les plus évoqués ce mois-ci ?"</div></div>
+        <div class="usecase"><span class="usecase-icon">📄</span><div class="usecase-text"><strong>Résumer un document long</strong>CGU, contrat, note produit → résumé en bullet points de ce qui compte pour toi.</div></div>
+        <div class="usecase"><span class="usecase-icon">🖼️</span><div class="usecase-text"><strong>Analyser une capture d'écran</strong>Screenshot d'un bug ou d'une conversation → Claude décrit, analyse, suggère.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="feature-block" onclick="toggleBlock(this)">
+    <div class="feature-header"><span class="feature-emoji">🌐</span><h3>La recherche web</h3><span class="feature-badge badge-purple">Base</span><span class="toggle-arrow">▼</span></div>
+    <div class="feature-body">
+      <p>Claude peut chercher des infos récentes sur internet si la feature est activée. Sa base s'arrête début 2025 — pour tout ce qui est plus récent, il va chercher.</p>
+      <div class="usecase-list">
+        <div class="usecase"><span class="usecase-icon">🔎</span><div class="usecase-text"><strong>Veille concurrentielle</strong>"Cherche les derniers avis sur Abby sur Trustpilot et résume les critiques récurrentes."</div></div>
+        <div class="usecase"><span class="usecase-icon">📰</span><div class="usecase-text"><strong>Actualité réglementaire</strong>"Y a-t-il des changements récents sur les déclarations URSSAF pour micro-entrepreneurs en 2026 ?"</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="feature-block" onclick="toggleBlock(this)">
+    <div class="feature-header"><span class="feature-emoji">🎨</span><h3>Les Artifacts</h3><span class="feature-badge badge-teal">Intermédiaire</span><span class="toggle-arrow">▼</span></div>
+    <div class="feature-body">
+      <p>Claude peut générer des tableaux, formulaires, dashboards, outils interactifs qui s'affichent directement dans la fenêtre. Il peut aussi créer des mini-apps qui font des calculs ou analysent des données.</p>
+      <div class="usecase-list">
+        <div class="usecase"><span class="usecase-icon">📊</span><div class="usecase-text"><strong>Tableau de suivi tickets</strong>"Crée un tableau avec : Client / Problème / Statut / Date / Agent responsable."</div></div>
+        <div class="usecase"><span class="usecase-icon">🧮</span><div class="usecase-text"><strong>Outil de calcul interactif</strong>Rindra a créé un Business Plan interactif pour estimer flux, charges et besoins RH — directement dans Claude, sans Excel.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 FICHIERS DE CONTEXTE -->
+<section id="contexte">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(78,205,196,0.15)">📄</div>
+    <div>
+      <h2>Les fichiers de contexte — démystifiés</h2>
+      <div class="section-sub">Ce que c'est, pourquoi ça change tout, comment en créer un</div>
+    </div>
+  </div>
+
+  <div class="analogy analogy-teal">
+    <strong>C'est quoi un fichier de contexte ?</strong> Un document texte que tu prépares une fois et que tu donnes à Claude pour qu'il comprenne ton environnement de travail sans que tu aies à tout réexpliquer à chaque conversation. C'est son "manuel d'intégration". Tu l'écris une fois, tu le charges dans un Projet, et Claude sait automatiquement : qui tu es, pour qui tu travailles, quelles sont les règles du jeu.
+  </div>
+
+  <div class="card-grid">
+    <div class="card accent-teal"><span class="card-emoji">🏢</span><h3>Contexte produit</h3><p>Qui est Abby, les clients-types, les fonctionnalités clés, les formules tarifaires. Claude répond en cohérence avec la réalité produit.</p></div>
+    <div class="card accent-purple"><span class="card-emoji">🎙️</span><h3>Tone of voice & règles</h3><p>Tutoiement ? Empathique ? Jamais de promesse de remboursement sans validation ? Claude respecte tes règles à chaque réponse.</p></div>
+    <div class="card accent-yellow"><span class="card-emoji">📋</span><h3>Macros & réponses types</h3><p>Toutes vos macros Intercom dans un fichier. Claude peut les utiliser, les adapter, en créer de nouvelles dans le même style.</p></div>
+    <div class="card accent-orange"><span class="card-emoji">⚙️</span><h3>Procédures internes</h3><p>Qui escalader, comment gérer un cas de fraude, les SLAs, les règles de priorisation. Plus besoin de chercher dans Notion.</p></div>
+  </div>
+
+  <h3 style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin:24px 0 14px">📄 À quoi ça ressemble concrètement ?</h3>
+  <p style="color:var(--text-muted);font-size:14px;margin-bottom:12px">Voici un extrait du vrai fichier de contexte Abby qu'on utilise dans nos Projets Claude :</p>
+
+  <div class="file-box">
+    <span class="file-title"># Contexte Abby — pour les prompts Claude</span><br><br>
+    <span class="file-comment">## Qui est Abby</span><br>
+    Logiciel de gestion tout-en-un pour indépendants français. N°1 gestion gratuite, +100 000 utilisateurs, 4.9/5 Google.<br><br>
+    <span class="file-comment">## Nos clients-types</span><br>
+    <span class="file-bullet">- Auto-entrepreneurs et micro-entrepreneurs (cœur de cible)</span><br>
+    <span class="file-bullet">- Freelances (dev, design, conseil, photo)</span><br>
+    <span class="file-bullet">- Artisans (électriciens, menuisiers, peintres)</span><br>
+    <span class="file-bullet">- Service à la personne (garde d'enfants, auxiliaires de vie)</span><br><br>
+    <span class="file-comment">## Règles de communication CX</span><br>
+    <span class="file-bullet">- Toujours en tutoiement, ton empathique et direct</span><br>
+    <span class="file-bullet">- Jamais promettre un remboursement sans validation manager</span><br>
+    <span class="file-bullet">- Toujours proposer une alternative avant de dire non</span><br>
+    <span class="file-bullet">- Escalader immédiatement si mention d'un IBAN frauduleux</span>
+  </div>
+
+  <div class="highlight-box">
+    <strong>⚡ Quick win — comment créer ton premier fichier sans partir de zéro :</strong><br><br>
+    1. Ouvre une conversation Claude<br>
+    2. Raconte-lui tout : "Voilà comment on travaille, qui sont nos clients, nos règles de comm, nos procédures clés…"<br>
+    3. Dis-lui : <em>"Génère un fichier .md structuré avec tout ce qu'on vient de se dire, organisé en sections claires."</em><br>
+    4. Claude écrit le fichier — tu le sauvegardes en .md (un simple fichier texte renommé)<br>
+    5. Tu l'uploades dans ton Projet → contexte permanent installé ✅
+  </div>
+
+  <div class="tip-grid">
+    <div class="tip pro"><strong>Mets à jour tes fichiers régulièrement</strong>À chaque nouvelle procédure ou macro créée ensemble, dis-lui "mets à jour ce fichier". Il génère la version actualisée — tu remplacées l'ancien dans le Projet.</div>
+    <div class="tip do"><strong>Un fichier = un sujet</strong>Ne fais pas un méga-fichier fourre-tout. Un fichier contexte produit, un fichier macros, un fichier procédures. Plus c'est structuré, mieux Claude s'y retrouve.</div>
+  </div>
+</section>
+
+<!-- 05 PROJETS -->
+<section id="projets">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(78,205,196,0.15)">📁</div>
+    <div>
+      <h2>Les Projets — le guide complet</h2>
+      <div class="section-sub">La feature la plus puissante pour le travail quotidien</div>
+    </div>
+  </div>
+
+  <div class="analogy">
+    <strong>Analogie :</strong> Si les conversations normales sont des appels téléphoniques, les Projets sont des dossiers de travail partagés. Claude a accès à tout le contexte, les règles du jeu, les fichiers de référence — et il les garde à chaque conversation dans ce projet.
+  </div>
+
+  <div class="cheatsheet" style="margin-bottom:24px">
+    <h3>🛠️ Créer un Projet — étape par étape</h3>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><h4>Créer le projet dans claude.ai</h4><p>Menu gauche → "Projets" → "Nouveau projet". Donne un nom clair : "Support Abby", "Analyse KPIs", "Onboarding agents".</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><h4>Écrire les instructions permanentes</h4><p>Le briefing que Claude lit avant chaque conversation dans ce projet. Ex : "Tu es un assistant expert en support client Abby. Ton ton est toujours empathique et direct. Tu connais nos clients-types : artisans, micro-entrepreneurs, freelances."</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><h4>Uploader tes fichiers de contexte</h4><p>Macros, FAQ produit, procédures d'escalade, tone of voice. Claude les consulte à tout moment dans toutes les conversations de ce projet.</p></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content"><h4>Connecter des MCP si besoin</h4><p>Pour que Claude puisse lire et agir dans Notion, Slack, Drive directement depuis ce projet. On explique ça juste après.</p></div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-content"><h4>Travailler — sans jamais tout réexpliquer</h4><p>Toutes les conversations dans le projet héritent du contexte automatiquement. Tu vas directement au fait dès le premier message.</p></div></div>
+    </div>
+  </div>
+
+  <div class="tip-grid">
+    <div class="tip pro"><strong>Commence simple</strong>Un seul projet "Support Abby" bien configuré vaut mieux que 10 projets vides. Lance-toi avec un fichier basique et enrichis au fur et à mesure.</div>
+    <div class="tip do"><strong>Invite ton équipe</strong>Un Projet peut être partagé avec d'autres membres. Tout le monde bénéficie du même contexte configuré.</div>
+    <div class="tip dont"><strong>Ne mélange pas les sujets</strong>Support + KPIs + Onboarding dans le même projet = contexte dilué. Un projet = un périmètre clair.</div>
+  </div>
+</section>
+
+<!-- 06 MCP -->
+<section id="mcp">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(78,205,196,0.15)">🔌</div>
+    <div>
+      <h2>Les MCP — connecter Claude à tes outils</h2>
+      <div class="section-sub">Le vrai saut quantique : Claude qui agit dans tes apps existantes</div>
+    </div>
+  </div>
+
+  <div class="analogy analogy-teal">
+    <strong>C'est quoi un MCP ?</strong> Un MCP (Model Context Protocol) c'est un "pont" entre Claude et un outil externe. Sans MCP, Claude peut juste lire ce que tu lui colles. Avec un MCP connecté, Claude peut <em>aller directement</em> dans Notion, lire tes docs Drive, voir tes events Calendar, envoyer un message Slack — sans que tu aies à copier-coller quoi que ce soit. Il passe de conseiller à vrai assistant opérationnel.
+  </div>
+
+  <h3 style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin:20px 0 14px">🔌 Les MCP disponibles sur claude.ai</h3>
+
+  <div class="mcp-grid">
+    <div class="mcp-pill"><span class="mcp-icon">📝</span><div><div class="mcp-name">Notion</div><div class="mcp-desc">Lire, créer, modifier des pages</div></div></div>
+    <div class="mcp-pill"><span class="mcp-icon">💬</span><div><div class="mcp-name">Slack</div><div class="mcp-desc">Lire des channels, envoyer des messages</div></div></div>
+    <div class="mcp-pill"><span class="mcp-icon">📁</span><div><div class="mcp-name">Google Drive</div><div class="mcp-desc">Accéder à tes fichiers</div></div></div>
+    <div class="mcp-pill"><span class="mcp-icon">📅</span><div><div class="mcp-name">Google Calendar</div><div class="mcp-desc">Lire et créer des événements</div></div></div>
+    <div class="mcp-pill"><span class="mcp-icon">📧</span><div><div class="mcp-name">Gmail</div><div class="mcp-desc">Lire et rédiger des emails</div></div></div>
+    <div class="mcp-pill"><span class="mcp-icon">💬</span><div><div class="mcp-name">Intercom</div><div class="mcp-desc">Accès limité (API stricte)</div></div></div>
+    <div class="mcp-pill"><span class="mcp-icon">📊</span><div><div class="mcp-name">HubSpot</div><div class="mcp-desc">CRM, contacts, deals</div></div></div>
+    <div class="mcp-pill"><span class="mcp-icon">✅</span><div><div class="mcp-name">Linear / Asana</div><div class="mcp-desc">Tickets, tâches, projets</div></div></div>
+  </div>
+
+  <div class="highlight-box" style="margin:20px 0">
+    <strong>⚠️ Note importante sur Intercom :</strong> Intercom a une API relativement stricte — les possibilités d'automatisation via Claude sont limitées. Pour les automatisations autour d'Intercom, on passe par des exports CSV manuels, ou par des outils tiers comme Make ou n8n qui ont un accès plus complet. Ce n'est pas une limite de Claude, c'est une limite d'Intercom.
+  </div>
+
+  <h3 style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin:24px 0 14px">⚙️ Comment activer un MCP ?</h3>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><h4>Aller dans les Paramètres de claude.ai</h4><p>Icône profil → Paramètres → "Connecteurs" ou "Intégrations".</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><h4>Choisir l'outil à connecter</h4><p>Notion, Google Drive, Slack, Calendar… Chaque connecteur demande une autorisation OAuth — comme quand tu connectes une app à ton Google.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><h4>Activer dans un Projet ou une conversation</h4><p>Une fois connecté, tu peux choisir quels MCP sont actifs dans quel Projet. Claude peut alors lire et agir dans ces outils directement.</p></div></div>
+  </div>
+
+  <hr style="margin:28px 0">
+
+  <div class="clara-card">
+    <div class="real-tag">⭐ Exemple réel — Rindra</div>
+    <h3>🤖 Clara — l'assistante personnelle de Rindra</h3>
+    <p>Clara est un Projet Claude configuré par Rindra, connecté à plusieurs MCP. Elle a accès à tous les documents, réunions et notes de Rindra — ce qui fait que dès qu'elle a une question sur une réunion passée, un fichier, un compte rendu, elle peut interroger Clara directement. Clara sait tout ce qui s'est passé.</p>
+    <div class="clara-mcp-list">
+      <span class="clara-mcp">📁 Google Drive — tous les docs</span>
+      <span class="clara-mcp">📅 Google Calendar — tous les meetings</span>
+      <span class="clara-mcp">📝 Notion — notes & comptes rendus</span>
+      <span class="clara-mcp">📧 Gmail — emails importants</span>
+    </div>
+    <p style="margin-top:16px;font-size:14px;color:var(--text-muted)">Résultat concret : Rindra n'a plus besoin de chercher dans ses notes de réunion — elle demande à Clara. Elle n'a plus besoin de fouiller son Drive — elle demande à Clara. <strong style="color:var(--text)">Clara c'est une assistante qui a vraiment lu tous tes documents.</strong></p>
+  </div>
+
+  <div class="analogy" style="margin-top:8px">
+    <strong>Et vous ?</strong> Chacun peut configurer son propre assistant personnel en connectant les MCP pertinents à un Projet. Vous n'avez pas besoin d'avoir les mêmes outils que Rindra — commencez par le MCP de l'outil que vous utilisez le plus au quotidien.
+  </div>
+</section>
+
+<!-- 07 MÉMOIRES -->
+<section id="memoires">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(255,217,61,0.15)">🧠</div>
+    <div>
+      <h2>Les Mémoires & les fichiers .md</h2>
+      <div class="section-sub">Ce que Claude retient, et comment lui construire une vraie mémoire</div>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card accent-purple"><span class="card-emoji">⚡</span><h3>Mémoire courte</h3><p>Dans la conversation en cours. Si tu dis "mon client s'appelle Karim" au début, il sait encore que c'est Karim à la fin.</p></div>
+    <div class="card accent-teal"><span class="card-emoji">📁</span><h3>Mémoire de projet</h3><p>Les fichiers uploadés dans un Projet sont consultables à chaque conversation. C'est la mémoire métier que tu construis toi-même.</p></div>
+    <div class="card accent-yellow"><span class="card-emoji">🔌</span><h3>Mémoire via MCP</h3><p>Avec les connecteurs, Claude accède directement à tes docs Drive, tes notes Notion, tes events Calendar — en temps réel.</p></div>
+    <div class="card accent-red"><span class="card-emoji">❌</span><h3>Pas de mémoire hors projet</h3><p>Nouvelle conversation sans projet = Claude repart à zéro. "Tu te souviens d'hier ?" hors projet → non.</p></div>
+  </div>
+
+  <div class="cheatsheet" style="margin-top:8px">
+    <h3>📝 Le format .md — démystifié</h3>
+    <div class="cheat-row"><div class="cheat-label">C'est quoi ?</div><div class="cheat-desc">Un simple fichier texte avec une mise en forme légère. # = grand titre, ## = sous-titre, - = puce, **mot** = gras. C'est tout.</div></div>
+    <div class="cheat-row"><div class="cheat-label">Comment créer un .md ?</div><div class="cheat-desc">Demande à Claude de l'écrire pour toi → copie le texte dans Notepad/TextEdit → sauvegarde en changeant l'extension en .md. Ou exporte une page Notion en Markdown.</div></div>
+    <div class="cheat-row"><div class="cheat-label">Pourquoi ce format ?</div><div class="cheat-desc">Léger, lisible par Claude et par les humains, facile à éditer. Claude le lit mieux qu'un PDF ou un Word.</div></div>
+    <div class="cheat-row"><div class="cheat-label">Mise à jour</div><div class="cheat-desc">À chaque nouveauté, dis à Claude "mets à jour mon fichier X". Il génère la version actualisée — tu remplaces l'ancien dans le Projet.</div></div>
+  </div>
+</section>
+
+<!-- 08 PROMPTER -->
+<section id="prompts">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(255,107,107,0.15)">✍️</div>
+    <div>
+      <h2>Bien prompter — l'art de bien demander</h2>
+      <div class="section-sub">La compétence clé pour des résultats directement utilisables</div>
+    </div>
+  </div>
+
+  <div class="analogy"><strong>La règle d'or :</strong> Claude est aussi bon que ta demande. Un prompt vague = réponse vague. Un prompt précis = réponse actionnable. C'est toi qui tiens le volant.</div>
+
+  <div class="cheatsheet" style="margin:20px 0">
+    <h3>🧩 La structure d'un bon prompt</h3>
+    <div class="cheat-row"><div class="cheat-label">1. Le rôle</div><div class="cheat-desc">"Tu es un expert en support client SaaS B2C français…"</div></div>
+    <div class="cheat-row"><div class="cheat-label">2. Le contexte</div><div class="cheat-desc">"Je travaille chez Abby. Mon client est en colère parce que…"</div></div>
+    <div class="cheat-row"><div class="cheat-label">3. La tâche précise</div><div class="cheat-desc">"Rédige une réponse Intercom qui…" / "Analyse et identifie…"</div></div>
+    <div class="cheat-row"><div class="cheat-label">4. Les contraintes</div><div class="cheat-desc">"En 3 phrases max", "en tutoiement", "ton empathique mais direct".</div></div>
+    <div class="cheat-row"><div class="cheat-label">5. Le format</div><div class="cheat-desc">"En bullet points", "dans un tableau", "en prose".</div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(this, 'tab-bad')">❌ Mauvais prompts</button>
+    <button class="tab-btn" onclick="switchTab(this, 'tab-good')">✅ Bons prompts</button>
+    <button class="tab-btn" onclick="switchTab(this, 'tab-cx')">🎯 Prompts CX Abby</button>
+  </div>
+
+  <div class="tab-content active" id="tab-bad">
+    <div class="prompt-box">"Aide-moi à répondre à un client."</div>
+    <p style="color:var(--accent2);font-size:13px;margin-bottom:16px">→ Trop vague. Réponse générique garantie.</p>
+    <div class="prompt-box">"C'est quoi le problème avec notre NPS ?"</div>
+    <p style="color:var(--accent2);font-size:13px">→ Claude n'a aucune donnée. Il va improviser — sans aucune valeur.</p>
+  </div>
+
+  <div class="tab-content" id="tab-good">
+    <div class="prompt-box">"<span class='prompt-highlight'>Tu es un expert en support client SaaS B2C.</span> Mon client (artisan plombier) ne peut pas enregistrer son IBAN depuis 3 jours. Il est énervé et parle de résilier. <span class='prompt-highlight'>Rédige une réponse Intercom : empathique, solution-oriented, max 5 phrases, en tutoiement.</span>"</div>
+    <p style="color:var(--accent3);font-size:13px;margin-bottom:16px">→ Rôle + contexte + tâche + contraintes. Directement utilisable.</p>
+    <div class="prompt-box">"Voici 10 conversations de la semaine [texte]. <span class='prompt-highlight'>Identifie les 3 problèmes les plus fréquents, classe par volume, propose une piste produit pour chacun.</span> Format : tableau Problème / Volume / Piste."</div>
+    <p style="color:var(--accent3);font-size:13px">→ Données fournies, output structuré. Directement exploitable en réunion.</p>
+  </div>
+
+  <div class="tab-content" id="tab-cx">
+    <div class="usecase-list">
+      <div class="usecase"><span class="usecase-icon">🔄</span><div class="usecase-text"><strong>Reformuler une réponse froide</strong>"Cette réponse est trop formelle. Reformule en tutoiement chaleureux, sans changer l'info."</div></div>
+      <div class="usecase"><span class="usecase-icon">🏷️</span><div class="usecase-text"><strong>Créer une macro depuis un cas réel</strong>"Voici une conversation où j'ai bien géré un problème URSSAF. Transforme-la en macro réutilisable."</div></div>
+      <div class="usecase"><span class="usecase-icon">🎭</span><div class="usecase-text"><strong>Simuler un client difficile</strong>"Joue un micro-entrepreneur furieux qui n'arrive pas à faire sa déclaration URSSAF depuis 2 jours. Je m'entraîne à répondre."</div></div>
+      <div class="usecase"><span class="usecase-icon">📝</span><div class="usecase-text"><strong>Message d'incident produit</strong>"Bug TVA ce matin. Rédige un message Intercom pour les clients Pro : explication simple, excuse, ETA 24h, invitation à contacter le support."</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 NIVEAUX 0 → 5 -->
+<section id="niveaux">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(255,159,67,0.15)">🚀</div>
+    <div>
+      <h2>Niveaux 0 → 5 — jusqu'où on peut aller</h2>
+      <div class="section-sub">Une progression réelle, avec des exemples concrets créés par Rindra</div>
+    </div>
+  </div>
+
+  <div class="analogy analogy-orange">
+    <strong>Pourquoi cette progression ?</strong> On ne commence pas tous au même endroit. Niveau 0, tu peux démarrer aujourd'hui, là, maintenant. Niveau 5, ça demande du temps et de l'itération — mais c'est possible, Rindra l'a fait. Chaque niveau est accessible depuis le précédent.
+  </div>
+
+  <div class="niveau-stack">
+
+    <!-- N0 -->
+    <div class="niveau-card open" onclick="toggleNiveau(this)">
+      <div class="niveau-header">
+        <div class="niveau-badge n0">0</div>
+        <div class="niveau-header-content">
+          <h3>Conversation basique — zéro setup</h3>
+          <p>Tu ouvres Claude, tu poses une question, tu obtiens une réponse. Aucune configuration nécessaire.</p>
+          <div class="niveau-outils"><span class="outil-tag">claude.ai</span></div>
+        </div>
+        <span class="toggle-arrow" style="margin-top:8px">▼</span>
+      </div>
+      <div class="niveau-body">
+        <p style="color:var(--text-muted);font-size:15px;margin-bottom:14px">Le point de départ de tout le monde. C'est déjà utile si tu l'utilises bien.</p>
+        <div class="usecase-list">
+          <div class="usecase"><span class="usecase-icon">✍️</span><div class="usecase-text"><strong>Ce que tu peux faire</strong>Reformuler une réponse client, résumer un document, rédiger un message difficile, préparer une réunion.</div></div>
+        </div>
+        <div class="prompt-box">"Tu es un expert support client SaaS. Mon client artisan n'arrive pas à enregistrer son IBAN depuis 3 jours et veut résilier. Rédige une réponse empathique en tutoiement, max 4 phrases."</div>
+        <div class="tip-grid"><div class="tip do"><strong>Donne le contexte dès le début</strong>Même sans Projet, un bon contexte au premier message = une réponse 10x meilleure.</div></div>
+      </div>
+    </div>
+
+    <!-- N1 -->
+    <div class="niveau-card" onclick="toggleNiveau(this)">
+      <div class="niveau-header">
+        <div class="niveau-badge n1">1</div>
+        <div class="niveau-header-content">
+          <h3>Projet configuré + fichiers de contexte</h3>
+          <p>Claude connaît ton environnement de travail en permanence. Plus jamais besoin de tout réexpliquer.</p>
+          <div class="niveau-outils"><span class="outil-tag">claude.ai</span><span class="outil-tag">Projets</span><span class="outil-tag">Fichiers .md</span></div>
+        </div>
+        <span class="toggle-arrow" style="margin-top:8px">▼</span>
+      </div>
+      <div class="niveau-body">
+        <p style="color:var(--text-muted);font-size:15px;margin-bottom:14px">Tu crées un Projet "Support Abby" avec tes macros, ton tone of voice, tes procédures. Toutes les conversations partent avec ce contexte.</p>
+        <div class="usecase-list">
+          <div class="usecase"><span class="usecase-icon">📋</span><div class="usecase-text"><strong>Base de connaissance interrogeable</strong>Les agents posent leurs questions dans le Projet — Claude répond en s'appuyant sur les vraies procédures internes.</div></div>
+          <div class="usecase"><span class="usecase-icon">🎙️</span><div class="usecase-text"><strong>Réponses toujours dans le bon ton</strong>Claude ne peut pas répondre hors de votre tone of voice — il a les règles en permanence sous les yeux.</div></div>
+        </div>
+        <div class="tip-grid"><div class="tip pro"><strong>Temps de setup :</strong> 30 min pour le premier Projet. Bénéfices : immédiatement et pour toujours.</div></div>
+      </div>
+    </div>
+
+    <!-- N2 -->
+    <div class="niveau-card" onclick="toggleNiveau(this)">
+      <div class="niveau-header">
+        <div class="niveau-badge n2">2</div>
+        <div class="niveau-header-content">
+          <h3>Agent personnel connecté via MCP</h3>
+          <p>Claude accède directement à tes outils — Drive, Calendar, Notion, Gmail — et peut agir dedans.</p>
+          <div class="niveau-outils"><span class="outil-tag">MCP</span><span class="outil-tag">Google Drive</span><span class="outil-tag">Calendar</span><span class="outil-tag">Notion</span></div>
+        </div>
+        <span class="toggle-arrow" style="margin-top:8px">▼</span>
+      </div>
+      <div class="niveau-body">
+        <div class="real-tag">⭐ Exemples réels — Rindra</div>
+        <div class="card-grid" style="margin-bottom:16px">
+          <div class="card accent-purple">
+            <span class="card-emoji">🤖</span>
+            <h3>Clara — l'assistante personnelle</h3>
+            <p>Un Projet Claude connecté à Drive, Calendar, Notion et Gmail. Rindra lui pose des questions sur n'importe quelle réunion, fichier, ou doc — Clara sait. Elle a accès à tout.</p>
+          </div>
+          <div class="card accent-teal">
+            <span class="card-emoji">📅</span>
+            <h3>Agent "Réunions → Notion"</h3>
+            <p>Tous les meetings de Rindra sont automatiquement capturés et organisés dans une page Notion dédiée. Elle interroge Clara dessus directement.</p>
+          </div>
+          <div class="card accent-yellow">
+            <span class="card-emoji">🧮</span>
+            <h3>Business Plan interactif</h3>
+            <p>Un outil créé dans Claude pour estimer flux de tickets, charges et besoins RH en fonction des scénarios de croissance. Zéro Excel.</p>
+          </div>
+        </div>
+        <div class="tip-grid"><div class="tip pro"><strong>Par où commencer ?</strong> Connecte le MCP Google Drive ou Notion, crée un Projet, et demande à Claude : "Résume-moi ce qui s'est passé dans mes réunions cette semaine."</div></div>
+      </div>
+    </div>
+
+    <!-- N3 -->
+    <div class="niveau-card" onclick="toggleNiveau(this)">
+      <div class="niveau-header">
+        <div class="niveau-badge n3">3</div>
+        <div class="niveau-header-content">
+          <h3>Automatisation avec outil tiers (Make / n8n)</h3>
+          <p>Un événement externe déclenche automatiquement une action Claude — sans intervention humaine.</p>
+          <div class="niveau-outils"><span class="outil-tag">Make</span><span class="outil-tag">n8n</span><span class="outil-tag">Webhooks</span><span class="outil-tag">Claude API</span></div>
+        </div>
+        <span class="toggle-arrow" style="margin-top:8px">▼</span>
+      </div>
+      <div class="niveau-body">
+        <div class="real-tag">⭐ Exemple réel — Rindra</div>
+        <p style="color:var(--text-muted);font-size:15px;margin-bottom:16px">L'agent de tri de boîte mail de Rindra : chaque email entrant est analysé par Claude, qui ne laisse remonter que ce qui est vraiment important selon ses critères. Les autres sont archivés automatiquement.</p>
+        <div class="flow-steps">
+          <div class="flow-step"><div class="flow-dot flow-dot-grey">📧</div><div class="flow-content"><strong>Email entrant dans Gmail</strong><span>N'importe quel expéditeur, n'importe quel sujet</span></div></div>
+          <div class="flow-step"><div class="flow-dot flow-dot-color">⚡</div><div class="flow-content"><strong>Webhook n8n déclenché automatiquement</strong><span>Gmail → n8n en temps réel</span></div></div>
+          <div class="flow-step"><div class="flow-dot flow-dot-color">🧠</div><div class="flow-content"><strong>Claude analyse l'email</strong><span>Est-ce urgent ? De qui ça vient ? Quelle action requise ?</span></div></div>
+          <div class="flow-step"><div class="flow-dot flow-dot-teal">✅</div><div class="flow-content"><strong>Important → reste en boîte</strong><span>Avec un résumé et la priorité suggérée</span></div></div>
+          <div class="flow-step"><div class="flow-dot flow-dot-grey">🗃️</div><div class="flow-content"><strong>Pas important → archivé</strong><span>Rindra ne le voit jamais. Gain de temps : énorme.</span></div></div>
+        </div>
+        <div class="tip-grid" style="margin-top:14px"><div class="tip pro"><strong>Make vs n8n ?</strong> Make est plus visuel et accessible pour débuter. n8n est plus puissant et flexible pour des flux complexes. Les deux fonctionnent avec Claude via API.</div></div>
+      </div>
+    </div>
+
+    <!-- N4 -->
+    <div class="niveau-card" onclick="toggleNiveau(this)">
+      <div class="niveau-header">
+        <div class="niveau-badge n4">4</div>
+        <div class="niveau-header-content">
+          <h3>Système multi-outils coordonné</h3>
+          <p>Plusieurs outils travaillent ensemble, orchestrés par une logique que tu as définie — Claude en est le cerveau.</p>
+          <div class="niveau-outils"><span class="outil-tag">Google Apps Script</span><span class="outil-tag">Google Sheets</span><span class="outil-tag">Calendar</span><span class="outil-tag">Claude Code</span></div>
+        </div>
+        <span class="toggle-arrow" style="margin-top:8px">▼</span>
+      </div>
+      <div class="niveau-body">
+        <div class="real-tag">⭐ Exemple réel — Rindra</div>
+        <p style="color:var(--text-muted);font-size:15px;margin-bottom:16px">L'agenda partagé de l'équipe CX : un système complet de prise de RDV avec rotation automatique des agents, vérification des disponibilités en temps réel, et création automatique du Google Meet. Les clients réservent depuis une URL publique — zéro intervention manuelle côté équipe.</p>
+        <div class="flow-steps">
+          <div class="flow-step"><div class="flow-dot flow-dot-grey">🌍</div><div class="flow-content"><strong>Le client ouvre l'URL publique</strong><span>Page de réservation aux couleurs Abby</span></div></div>
+          <div class="flow-step"><div class="flow-dot flow-dot-orange">📊</div><div class="flow-content"><strong>Google Sheets consulté</strong><span>Types de RDV disponibles, horaires de l'équipe, règles de rotation</span></div></div>
+          <div class="flow-step"><div class="flow-dot flow-dot-orange">📅</div><div class="flow-content"><strong>Calendriers des agents vérifiés en temps réel</strong><span>Seuls les créneaux vraiment libres sont affichés</span></div></div>
+          <div class="flow-step"><div class="flow-dot flow-dot-color">🤖</div><div class="flow-content"><strong>Algorithme de rotation</strong><span>L'agent le moins sollicité ce mois-ci est sélectionné automatiquement</span></div></div>
+          <div class="flow-step"><div class="flow-dot flow-dot-teal">✅</div><div class="flow-content"><strong>Event Google Calendar créé + Meet généré</strong><span>Invitation envoyée au client et à l'agent</span></div></div>
+          <div class="flow-step"><div class="flow-dot flow-dot-grey">📋</div><div class="flow-content"><strong>Historique mis à jour dans le Sheet</strong><span>Compteurs de rotation, dernière réservation, log complet</span></div></div>
+        </div>
+        <p style="color:var(--text-muted);font-size:13px;margin-top:12px">Outils impliqués : Google Apps Script (code), Google Sheets (mémoire), Google Calendar (planning), HTML/CSS (interface client). Construit avec Claude Code.</p>
+      </div>
+    </div>
+
+    <!-- N5 -->
+    <div class="niveau-card" onclick="toggleNiveau(this)">
+      <div class="niveau-header">
+        <div class="niveau-badge n5">5</div>
+        <div class="niveau-header-content">
+          <h3>Pipeline autonome bout-en-bout</h3>
+          <p>Une chaîne complète d'actions automatisées, avec plusieurs agents qui se passent le relais. L'humain intervient uniquement pour valider.</p>
+          <div class="niveau-outils"><span class="outil-tag">n8n</span><span class="outil-tag">Intercom</span><span class="outil-tag">Slack (Romy)</span><span class="outil-tag">Claude API</span><span class="outil-tag">Notion</span></div>
+        </div>
+        <span class="toggle-arrow" style="margin-top:8px">▼</span>
+      </div>
+      <div class="niveau-body">
+        <div class="real-tag">⭐ Exemple réel — Rindra</div>
+        <p style="color:var(--text-muted);font-size:15px;margin-bottom:16px">Le pipeline Knowledge automatique : quand Stan (le bot Intercom) ne sait pas répondre, toute la chaîne se déclenche — jusqu'à ce qu'un article rédigé soit prêt pour validation humaine. Sans aucune action manuelle entre le début et la fin.</p>
+        <div class="flow-steps">
+          <div class="flow-step"><div class="flow-dot flow-dot-grey">👤</div><div class="flow-content"><strong>Client pose une question sur Intercom</strong><span>Une question à laquelle Stan ne sait pas répondre</span></div></div>
+          <div class="flow-step"><div class="flow-dot flow-dot-grey">🤖</div><div class="flow-content"><strong>Stan (bot Intercom) ne sait pas répondre</strong><span>Il crée automatiquement un ticket de type "Knowledge FIN"</span></div></div>
+          <div class="flow-step"><div class="flow-dot flow-dot-orange">⚡</div><div class="flow-content"><strong>Webhook n8n déclenché automatiquement</strong><span>Le ticket crée un événement que n8n capte en temps réel</span></div></div>
+          <div class="flow-step"><div class="flow-dot flow-dot-color">💬</div><div class="flow-content"><strong>Romy (Slack bot) tague @Romy dans un thread</strong><span>"@Romy rajoute ça à la KB" — ou l'agent CX peut aussi le faire manuellement</span></div></div>
+          <div class="flow-step"><div class="flow-dot flow-dot-color">🧠</div><div class="flow-content"><strong>Romy lit le thread et extrait la knowledge via Claude</strong><span>Messages + contexte + question client analysés</span></div></div>
+          <div class="flow-step"><div class="flow-dot flow-dot-teal">📝</div><div class="flow-content"><strong>Ticket créé dans Notion (KM)</strong><span>Assigné à Océane par défaut, source : Romy, doublons vérifiés automatiquement</span></div></div>
+          <div class="flow-step"><div class="flow-dot flow-dot-teal">✍️</div><div class="flow-content"><strong>Kira (rédactrice IA) rédige le brouillon</strong><span>Analyse Claude du module et de la priorité → brouillon écrit dans le ticket Notion</span></div></div>
+          <div class="flow-step"><div class="flow-dot flow-dot-grey">👩‍💼</div><div class="flow-content"><strong>Océane ou Muriel ouvre le ticket</strong><span>Valide et ajuste le brouillon — la seule étape manuelle</span></div></div>
+          <div class="flow-step"><div class="flow-dot flow-dot-grey">🌐</div><div class="flow-content"><strong>Publication manuelle sur aide.abby.fr</strong><span>L'article est en ligne. Le cycle recommence.</span></div></div>
+        </div>
+        <div class="highlight-box" style="margin-top:16px">
+          <strong>Ce que ça veut dire concrètement :</strong> Entre "Stan ne sait pas répondre" et "le brouillon est prêt à valider", il n'y a eu aucune action humaine. Océane arrive sur un ticket déjà analysé, déjà rédigé. Elle valide ou ajuste en 5 minutes. C'était 30 minutes de travail manuel avant.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 10 CAS D'USAGE -->
+<section id="usecases">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(124,111,255,0.15)">🎯</div>
+    <div>
+      <h2>Cas d'usage — ce que tu peux faire dès demain</h2>
+      <div class="section-sub">Classés par rôle dans l'équipe</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(this, 'tab-support')">🎧 Support agent</button>
+    <button class="tab-btn" onclick="switchTab(this, 'tab-ops')">⚙️ CX Ops</button>
+    <button class="tab-btn" onclick="switchTab(this, 'tab-lead')">🧭 Team Lead</button>
+  </div>
+
+  <div class="tab-content active" id="tab-support">
+    <div class="usecase-list">
+      <div class="usecase"><span class="usecase-icon">💬</span><div class="usecase-text"><strong>Reformuler une réponse difficile</strong>Tu bloques sur un refus ? Colle ta première version et demande : "Rends ça plus empathique sans changer le fond."</div></div>
+      <div class="usecase"><span class="usecase-icon">🔍</span><div class="usecase-text"><strong>Comprendre un problème client confus</strong>"Ce client décrit quelque chose de flou. Qu'est-ce qu'il essaie de faire, et quel est probablement le bug ?"</div></div>
+      <div class="usecase"><span class="usecase-icon">📚</span><div class="usecase-text"><strong>Chercher dans la base de connaissance</strong>Dans le Projet support avec tes fichiers : "Comment fonctionne la sync URSSAF dans Abby ?" → réponse en 3 lignes.</div></div>
+      <div class="usecase"><span class="usecase-icon">🏋️</span><div class="usecase-text"><strong>S'entraîner sur des cas difficiles</strong>"Joue un artisan furieux dont la facture n'est pas partie depuis 3 jours à cause d'un bug Abby." → entraînement réaliste.</div></div>
+      <div class="usecase"><span class="usecase-icon">⚡</span><div class="usecase-text"><strong>Résumé de conversation longue</strong>"Voici la conversation complète. Rédige un récap : ce qui a été fait, ce qui reste à faire, le prochain step client."</div></div>
+      <div class="usecase"><span class="usecase-icon">🎯</span><div class="usecase-text"><strong>Créer sa propre base de connaissances perso</strong>Tu récoltes les meilleures réponses que tu as données. Tu demandes à Claude de les transformer en macros. Tu constitues ton propre kit.</div></div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="tab-ops">
+    <div class="usecase-list">
+      <div class="usecase"><span class="usecase-icon">📊</span><div class="usecase-text"><strong>Analyser un export Intercom</strong>CSV de la semaine → Claude identifie les tendances, classe les tags, détecte les anomalies. 30 min de travail en 2 min.</div></div>
+      <div class="usecase"><span class="usecase-icon">🤖</span><div class="usecase-text"><strong>Améliorer les réponses de Stan</strong>"Voici une conversation où Stan a mal répondu. Identifie pourquoi et propose une meilleure réponse pour sa KB."</div></div>
+      <div class="usecase"><span class="usecase-icon">📋</span><div class="usecase-text"><strong>Auditer et améliorer les macros</strong>"Analyse nos 10 macros actuelles. Points à améliorer : clarté, empathie, cohérence du ton, infos manquantes."</div></div>
+      <div class="usecase"><span class="usecase-icon">🔧</span><div class="usecase-text"><strong>Construire son premier agent de tri</strong>Décris ta routine du lundi matin à Claude. Demande-lui de concevoir avec toi un flux automatisé via Make ou n8n.</div></div>
+      <div class="usecase"><span class="usecase-icon">📅</span><div class="usecase-text"><strong>Automatiser le rapport hebdomadaire</strong>Tu fournis les données brutes, Claude génère le rapport formaté prêt à envoyer. Chaque semaine, en 5 minutes.</div></div>
+      <div class="usecase"><span class="usecase-icon">🗺️</span><div class="usecase-text"><strong>Construire la roadmap d'automatisation</strong>"Voici les 5 tâches les plus chronophages de l'équipe. Aide-moi à prioriser lesquelles automatiser en premier et comment."</div></div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="tab-lead">
+    <div class="usecase-list">
+      <div class="usecase"><span class="usecase-icon">🧭</span><div class="usecase-text"><strong>Préparer des 1:1</strong>"Voici mes notes sur les performances d'Inès ce mois-ci. Aide-moi à structurer le 1:1 : positifs à valoriser, axes d'amélioration, questions à poser."</div></div>
+      <div class="usecase"><span class="usecase-icon">🥊</span><div class="usecase-text"><strong>Challenger un plan avant de le présenter</strong>"Je vais présenter ce plan à Nicolas. Joue l'avocat du diable : 5 objections probables et comment y répondre."</div></div>
+      <div class="usecase"><span class="usecase-icon">📬</span><div class="usecase-text"><strong>Rédiger des communications internes claires</strong>"Annonce cette nouvelle procédure en Slack : direct, positif, le pourquoi avant le quoi, max 5 lignes."</div></div>
+      <div class="usecase"><span class="usecase-icon">🎓</span><div class="usecase-text"><strong>Créer du contenu de formation</strong>"Crée un mini-quiz de 5 questions pour tester les procédures d'escalade chez les nouveaux agents."</div></div>
+      <div class="usecase"><span class="usecase-icon">📈</span><div class="usecase-text"><strong>Préparer une slide COMEX</strong>"Voici mes données brutes. Génère 5 bullet points percutants : volumes, bot participation rate, top problèmes, actions, recommandation."</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 CHEATSHEET -->
+<section id="cheatsheet">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(255,217,61,0.15)">⚡</div>
+    <div>
+      <h2>Cheatsheet — à garder sous le coude</h2>
+      <div class="section-sub">Le résumé de tout ce qu'on vient de voir</div>
+    </div>
+  </div>
+
+  <div class="cheatsheet" style="margin-bottom:16px">
+    <h3>🗺️ Quand utiliser quoi ?</h3>
+    <div class="cheat-row"><div class="cheat-label">Tâche ponctuelle</div><div class="cheat-desc">→ Conversation normale. Donne le contexte au début.</div></div>
+    <div class="cheat-row"><div class="cheat-label">Travail récurrent</div><div class="cheat-desc">→ Projet configuré avec fichiers de contexte. Plus jamais besoin de tout réexpliquer.</div></div>
+    <div class="cheat-row"><div class="cheat-label">Analyser un fichier</div><div class="cheat-desc">→ Upload direct (CSV, PDF, Word, image). Claude lit et travaille dessus.</div></div>
+    <div class="cheat-row"><div class="cheat-label">Agir dans tes outils</div><div class="cheat-desc">→ Connecte un MCP (Notion, Drive, Calendar, Gmail). Claude peut lire et agir directement.</div></div>
+    <div class="cheat-row"><div class="cheat-label">Automatiser une tâche</div><div class="cheat-desc">→ Make ou n8n + Claude API. Décris la tâche à Claude, il te guide pour la construire.</div></div>
+    <div class="cheat-row"><div class="cheat-label">Système complet autonome</div><div class="cheat-desc">→ Pipeline multi-agents (niveau 4-5). Itère, commence petit, construis progressivement.</div></div>
+  </div>
+
+  <div class="cheatsheet">
+    <h3>🚨 Les erreurs classiques à éviter</h3>
+    <div class="cheat-row"><div class="cheat-label">Prompt sans contexte</div><div class="cheat-desc">"Aide-moi" seul = générique. Toujours dire qui tu es, ce que tu fais, pour qui, avec quelle contrainte.</div></div>
+    <div class="cheat-row"><div class="cheat-label">Ne pas challenger</div><div class="cheat-desc">Claude peut rester en surface. Dis-lui "c'est trop vague" ou "joue l'avocat du diable". Il s'améliore.</div></div>
+    <div class="cheat-row"><div class="cheat-label">Abandonner sur un refus</div><div class="cheat-desc">"Je ne peux pas" = souvent du contexte manquant. Demande-lui ce dont il a besoin pour y arriver.</div></div>
+    <div class="cheat-row"><div class="cheat-label">Données clients identifiantes</div><div class="cheat-desc">Pas de noms, emails, SIRET, IBAN réels hors Projet sécurisé. Anonymise ou utilise des cas fictifs.</div></div>
+    <div class="cheat-row"><div class="cheat-label">Ne pas mettre à jour ses contextes</div><div class="cheat-desc">Un fichier de contexte qui ne vit pas perd sa valeur. Enrichis-le à chaque nouveauté.</div></div>
+    <div class="cheat-row"><div class="cheat-label">Prendre les faits pour acquis</div><div class="cheat-desc">Claude peut inventer des chiffres ou des détails. Vérifie toujours les infos critiques.</div></div>
+    <div class="cheat-row"><div class="cheat-label">Mauvaise attente sur Intercom</div><div class="cheat-desc">L'API Intercom est stricte. Pour automatiser autour d'Intercom → exports CSV manuels ou Make/n8n.</div></div>
+  </div>
+</section>
+
+<footer>
+  Fait avec ❤️ par <strong>Rindra</strong> · Équipe CX Abby · Version 3.0 · Juin 2026<br>
+  <span style="margin-top:8px;display:block">Questions, suggestions, retours → Slack #cx-team</span>
+</footer>
+
+<script>
+  function toggleBlock(el) { el.classList.toggle('open'); }
+  function toggleNiveau(el) { el.classList.toggle('open'); }
+
+  function switchTab(btn, tabId) {
+    const tabsContainer = btn.parentElement;
+    const tabSection = tabsContainer.parentElement;
+    tabsContainer.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    tabSection.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+  }
+
+  document.querySelectorAll('nav a, .toc-item').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>
